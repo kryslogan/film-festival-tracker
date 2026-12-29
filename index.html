@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Film Festival Tracker • Krystian K. Ramlogan</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#191e26;--ink:#f4f6f6;--line:#343c48;--muted:#aab5c5;--lime:#daf184;--hot:#ffac86;--cool:#93d3ff}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;margin:0}button,input,select,textarea{color:inherit;font:inherit;font-size:.915rem;border:1px solid #404a58;border-radius:8px;background:var(--panel);padding:.62rem .85rem;min-width:0}select{appearance:none;padding-right:2.2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23b5c0d0' stroke-width='2'/%3E%3C/svg%3E");background-position:right .8rem center;background-repeat:no-repeat}
+button,select{cursor:pointer}button{font-weight:590}button:hover,select:hover{border-color:#8c99aa;background-color:#2a3240}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+.primary{background:var(--lime);border-color:var(--lime);color:#1b2410;font-weight:700}.primary:hover{background:#edffb5}.ghost{background:none;border-color:transparent;color:var(--muted)}.danger{color:#ffb299}a{color:var(--lime)}.row{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.page{width:min(1220px,94%);margin:auto}header{border-bottom:1px solid var(--line);padding:1rem 0}header strong{font-size:1.16rem;letter-spacing:-.04em}header svg{color:var(--lime);width:34px}.tools button{font-size:.88rem;padding:.54rem .72rem}
+small,.small,footer,p{color:var(--muted);font-size:.9rem}small{display:block}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.16;letter-spacing:-.055em;margin:.45rem 0}h2{font-size:1.25rem;letter-spacing:-.025em}h3{font-size:1rem}.hero{margin:1.9rem 0 1.4rem}.hero>div{min-width:0;max-width:100%;overflow-wrap:anywhere}.tag,.eyebrow,th,.metric label{font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:680;color:var(--muted)}.tag{color:var(--lime);background:#2b3522;border-radius:5px;padding:.16rem .5rem}.hero select{max-width:min(13rem,70vw)}.metric{flex:1;padding:1.25rem 1.5rem;border-left:1px solid var(--line)}.metric:first-child{border:0}.metric strong{font-size:1.95rem;display:block;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.metrics{display:flex;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#1e252e,#181e27);margin:1.1rem 0 1.6rem}.metrics .budget{flex:1.6}.budget strong{font-size:1.55rem;margin-top:.25rem}.meter{background:#3b4656;height:6px;border-radius:6px;margin:.47rem 0;overflow:hidden}.meter div{height:100%;background:var(--lime)}.hot{color:var(--hot)}.green{color:var(--lime)}.blue{color:var(--cool)}.mute{color:var(--muted)}
+nav{display:flex;gap:1.45rem;overflow:auto}nav button{background:none;padding:.9rem 0;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);white-space:nowrap}nav button[aria-pressed=true]{border-bottom-color:var(--lime);color:var(--ink)}.navrow{border-bottom:1px solid var(--line);padding-bottom:0}.filters{margin:1.1rem 0}.filters input{flex:1;min-width:150px;max-width:23rem}.filters label{display:flex;gap:.3rem;align-items:center;font-size:.9rem}.filters input[type=checkbox]{min-width:auto;accent-color:var(--lime);width:17px;height:17px}.push{margin-left:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}th{padding:.83rem .6rem;font-size:.735rem;background:#202631}td{padding:.95rem .6rem;border-top:1px solid var(--line);font-size:.93rem;overflow-wrap:anywhere}tbody tr:hover{background:#1e2530}.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}td small{font-size:.84rem;margin:.16rem 0}td button.name{color:var(--ink);text-align:left;background:none;padding:0;border:0;font-weight:670;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}td button.name:hover{text-decoration:underline;color:var(--lime)}.star{font-size:1.4rem;padding:.35rem;line-height:1;border:0;background:none}.pill{font-size:.865rem;background-color:#27303d;padding:.36rem 1.9rem .36rem .57rem;border-color:transparent;max-width:100%;background-position:right .48rem center}.pill.green{background-color:#2b3726}.pill.blue{background-color:#1c3447}.pill.hot{background-color:#433129}.cell{font-variant-numeric:tabular-nums}footer{padding:1.5rem 0 2rem}.notice{background:#382b1d;padding:.65rem 1rem;color:#ffd9a8;border-radius:8px}
+dialog{background:#1a2029;color:inherit;border:1px solid #49566a;max-height:92dvh;width:min(630px,96%);border-radius:16px;padding:1.45rem;box-shadow:0 15px 65px #0007}dialog::backdrop{background:#060810c9}dialog form{display:grid;gap:1rem}dialog p{font-size:1rem}dialog label{display:grid;gap:.3rem;font-size:.9rem;color:#cdd7e4}dialog input,dialog textarea,dialog select{width:100%;color:#fff;background-color:#10151c;font-size:1rem}dialog input[type=checkbox]{width:18px;accent-color:var(--lime);height:18px}dialog .grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}dialog .grid>*{min-width:0}.span{grid-column:1/-1}.empty{padding:3rem 1rem;text-align:center}.empty p{margin:.5rem 0 1.2rem}.cal{display:grid;gap:1px;background:var(--line);grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}.cal>div{background:var(--panel);min-width:0;padding:.45rem;min-height:92px}.cal>.weekday{min-height:0;text-align:center;background:#222c37}.cal>.today{box-shadow:inset 0 0 0 2px var(--lime)}.event,.pcard{display:block;width:100%;text-align:left;margin:.32rem 0;background:#28323d;overflow-wrap:anywhere}.event{font-size:.87rem;padding:.35rem;line-height:1.35}.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.lane{padding:.85rem;align-self:start}.lane h3{margin-bottom:.7rem}.pcard{margin:.6rem 0;padding:.75rem}.pcard small{font-weight:400;margin-top:.25rem}.month{margin:1rem 0}.mobile{display:none}.err{color:var(--hot)}#toast{position:fixed;right:1rem;bottom:1rem;background:var(--lime);color:#1d2514;border-radius:8px;padding:.7rem 1rem;max-width:90%;z-index:10}#toast:empty{display:none}#guide p{margin-top:.5rem}#guide h3{margin-top:1rem}
+@media(max-width:940px){.metric{padding:1rem}.metrics{display:grid;grid-template-columns:repeat(2,1fr)}.metric:nth-child(odd){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.lanes{grid-template-columns:1fr 1fr}.filters .push{margin-left:0}nav{gap:1rem}.cal{display:none}.mobile{display:block}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:2.4rem 1fr 1fr;align-items:center;border-bottom:1px solid var(--line);padding:.5rem}td{border:0;padding:.35rem}td:nth-child(2){grid-column:2/4}td:nth-child(3),td:nth-child(5){grid-column:2}td:nth-child(4),td:nth-child(6){grid-column:3}td:nth-child(7){grid-column:1;grid-row:2}.filters input{max-width:none}.navrow{padding-bottom:.5rem}.star{padding:.15rem}}
+@media(max-width:570px){body{font-size:.96rem}.page{width:92%}.metric{padding:.8rem}.metric strong{font-size:1.55rem}.budget strong{font-size:1.18rem}.hero{margin-top:1.15rem}.metrics{margin-bottom:.65rem}.lanes{grid-template-columns:1fr}.hero select{max-width:48vw}.row{gap:.5rem}.filters input{flex-basis:100%}.filters select{max-width:48%}dialog{padding:1rem}dialog .grid{grid-template-columns:1fr}nav{width:100%;justify-content:space-between;gap:.45rem}nav button{font-size:.89rem}.navrow .primary{width:100%}td:nth-child(7) button{font-size:.8rem;padding:0}footer .push{margin:0}.tools button{padding:.45rem}.metric label{font-size:.7rem}}
+/* Larger controls, alternative colors and single-column reflow */
+html{font-size:100%}body{font-family:var(--font,system-ui,sans-serif);overflow-wrap:anywhere}
+:root{--edge:#78889c}button,input,select,textarea,.pill{border-color:var(--edge);max-width:100%}select{appearance:auto;background-image:none;padding-right:.6rem}
+input[type=checkbox]{flex:none} :focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+.skip{position:absolute;top:-20rem;left:1rem;background:var(--panel);padding:1rem;z-index:20}.skip:focus{top:1rem}
+nav{overflow:visible;flex-wrap:wrap;gap:.2rem 1.2rem}nav button{white-space:normal}
+main .navrow{padding-bottom:.4rem}th,td{padding-inline:.45rem}.metric,.row>*,.grid>*,.lanes>*{min-width:0;max-width:100%}.metric{padding:1rem}.metric strong{letter-spacing:-.02em}.budget strong{font-size:1.45rem}
+#hero select{max-width:min(16rem,80vw)}.ghost{border-color:transparent}.filters input[type=checkbox],dialog input[type=checkbox]{width:1.35rem;height:1.35rem}
+[hidden]{display:none!important}dialog form{grid-template-columns:minmax(0,1fr)}dialog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog textarea{resize:vertical}dialog legend{font-weight:bold}fieldset{margin:0;padding:1rem;border:1px solid var(--edge);border-radius:.7rem;min-width:0;display:grid;gap:.8rem}
+#sheet{margin-top:1.4rem}.filmgrid{display:grid;grid-template-columns: minmax(10rem,1fr) minmax(0,2.6fr);gap:clamp(1rem,3vw,3rem);padding:clamp(1rem,3vw,2.5rem)}
+.filmgrid img,.thumb{display:block;width:100%;max-height:32rem;object-fit:contain;object-position:left top}.thumb{max-height:11rem}
+.filmgrid p{font-size:1rem;white-space:pre-line;color:var(--ink)}.filmgrid h3{margin-top:1.3rem;color:var(--lime)}.filmgrid h2{font-size:1.8rem}.filmgrid .lede{font-size:1.25rem;line-height:1.4;margin-top:1rem}
+.filmgrid ul{margin:.4rem 0;padding-left:1.25rem}.filmgrid li{margin:.25rem 0}
+.poster{background:var(--bg);border:1px dashed var(--edge);padding:1.5rem;text-align:center;border-radius:.45rem}
+#sheet .row{margin:0 0 1rem}.credit{display:grid;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.8rem}.credit button{justify-self:start}
+#credits{display:grid;gap:1rem}.notes{white-space:pre-line}
+:root[data-theme="Paper"]{color-scheme:light;--bg:#f4f6f6;--panel:white;--ink:#152136;--muted:#394a5b;--edge:#647282;--line:#a3acb7;--lime:#005b46;--hot:#9c2e13;--cool:#004bbc}
+:root[data-theme="High contrast"]{color-scheme:dark;--bg:black;--panel:black;--ink:white;--muted:white;--edge:white;--line:#fff;--lime:#ffff00;--hot:#ffbc9e;--cool:#00ffff}
+html[data-theme]:not([data-theme="Midnight"]) :is(.tag,th,.metrics,.cal>.weekday,dialog,.pill,.pcard,.event,.notice,#toast,dialog input,dialog textarea,dialog select,tbody tr:hover){background:var(--panel);color:var(--ink);border-color:var(--edge)}
+html[data-theme]:not([data-theme="Midnight"]) :is(dialog label,.danger){color:var(--ink)}
+html[data-theme]:not([data-theme="Midnight"]) :is(button:hover,select:hover,.primary,#toast){background:var(--lime);color:var(--bg)}
+html[data-theme]:not([data-theme="Midnight"]) .pcard:hover small{color:inherit}
+html[data-theme="High contrast"] button{border:1px solid white}html[data-theme="High contrast"] nav [aria-pressed=true]{background:yellow;color:black}
+html[data-theme="High contrast"] .meter{border:1px solid white}
+@media(forced-colors:active){button,select,input,textarea{border:1px solid ButtonText}nav [aria-pressed=true]{outline:3px solid Highlight}}
+@media (max-width:720px){.filmgrid{grid-template-columns:1fr}.filmgrid img{max-height:16rem}}
+html.large .filmgrid,html.large dialog .grid,html.large .lanes,html.large .metrics{display:grid;grid-template-columns:1fr}
+html.large .metric{border:0;border-bottom:1px solid var(--line)}
+html.large .mobile{display:block}html.large .cal{display:none}
+html.large .filters select{max-width:100%}
+html.large table,html.large tbody{display:block}html.large thead{display:none}
+html.large tr{display:grid;grid-template-columns:1fr;padding:.6rem;border-bottom:2px solid var(--line)}
+html.large td{grid-column:1;grid-row:auto;border:0;padding:.2rem}html.large td .pill{width:100%}
+html.large .name{padding-block:.25rem}
+html.large dialog{padding:.8rem}html.large .filters input[type=search]{min-width:0}
+@media(max-width:680px){.filters select{max-width:100%}dialog .grid,.metrics{grid-template-columns:minmax(0,1fr)}.metric{border:0;border-bottom:1px solid var(--line)}
+tr{grid-template-columns:minmax(0,1fr)}tr td:nth-child(n){grid-column:1;grid-row:auto}.pill{width:100%}.navrow nav{justify-content:flex-start}.filters input[type=search]{min-width:0}}
+@media print{
+body{background:#fff!important;color:black!important}body *{color:black!important;background:white!important}body.printsheet :is(header,#hero,#stats,.navrow,.filters,#content,footer,#sheet .row,#toast,.skip,#warning,.poster){display:none!important}
+#sheet .box{border:none;padding:0}#sheet img{max-height:16rem}#sheet h3{break-after:avoid}#sheet li{break-inside:avoid}#sheet p{font-size:11pt}
+}
+::placeholder{color:var(--muted);opacity:1}
+html.large td:nth-child(3)::before{content:"Deadline · "}html.large td:nth-child(4)::before{content:"Listed fee · "}
+@media(max-width:940px){td:nth-child(3)::before{content:"Deadline · "}td:nth-child(4)::before{content:"Listed fee · "}}
+@media print{#sheet a::after{content:" (" attr(href) ")";font-size:9pt}#sheet a[href]:not(:has(span))::after{content:none}#sheet .small{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to film</a>
+<header><div class="page row spread"><div class="row"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="18" r="14"/><circle cx="16" cy="18" r="1"/><circle cx="16" cy="10" r="3"/><circle cx="16" cy="26" r="3"/><circle cx="8" cy="18" r="3"/><circle cx="24" cy="18" r="3"/><path d="M16 32h19"/></svg><strong>Film Festival Tracker</strong></div><div class="tools row"><button data-act="access">Accessibility</button><button class="ghost" data-act="guide">Guide</button><button data-act="files">Import / export</button><button data-act="newfilm">+ New film</button></div></div></header>
+<main class="page" id="main" tabindex="-1">
+<div role="alert" id="warning"></div>
+<section id="hero" class="row spread hero"></section>
+<section id="stats" class="metrics" aria-label="Film totals"></section>
+<div class="row spread navrow"><nav aria-label="Views"><button data-view="list">Festivals</button><button data-view="picks">Priority picks</button><button data-view="calendar">Calendar</button><button data-view="board">Pipeline</button><button data-view="page">Film page</button></nav><div class="row" id="addrow"><a href="https://filmfreeway.com/festivals" target="_blank" rel="noopener noreferrer">Search FilmFreeway ↗<span class="sr"> (new tab)</span></a><button class="primary" data-act="add">+ Add festival</button></div></div>
+<section id="sheet" aria-label="Film materials" hidden></section>
+<div class="filters row" id="filters"><input id="search" type="search" aria-label="Search festivals, places and notes" placeholder="Search festivals, places, notes"><select id="filter" aria-label="Filter status"></select><select id="sort" aria-label="Sort festivals"><option value="due">Next deadline</option><option value="cost">Lowest fee</option><option value="rank">Priority first</option><option value="name">A–Z</option></select><label><input type="checkbox" id="flags">Needs review</label><span id="count" class="small push" aria-live="polite"></span></div>
+<section id="content" aria-label="Festival results"></section>
+<footer class="row spread"><span id="saved"></span><span>Krystian K. Ramlogan &nbsp; / &nbsp; Prototype 1.1 &nbsp; · &nbsp; <button class="ghost" data-act="guide">Guide &amp; license</button></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),modal=$('#modal'),key='film-festivals.v1',stages=['Watch','Target','Hold','Skip','Submitted','Accepted','Waitlisted','Rejected','Screened','Award'],rules=['Check required','Eligible','Conflict'],currencies=['USD','CAD','EUR','GBP','AUD','NZD','INR','TTD','JMD','BRL','MXN','ZAR','NGN','KES','JPY','KRW','PHP','CHF','CNY','HKD','SGD','SEK','NOK','DKK','PLN','AED','GHS','BDT','IDR','PKR','LKR','EGP','XCD','BBD','THB','TRY','MYR','COP','ARS'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return iso(d)},delta=s=>Math.round((Date.parse(s)-Date.parse(day()))/86400000),fmt=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'TBD';
+const opt=(values,sel)=>values.map(v=>'<option '+(sel===v?'selected':'')+'>'+esc(v)+'</option>').join(''),sum=(a,f)=>a.reduce((n,e)=>n+Math.round(f(e)*100),0)/100;
+const id=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
+function film(title=''){return {id:id(),title,format:'Short',runtime:'',currency:'USD',budget:0,notes:'',entries:[],sample:false}}
+function entry(){return {id:id(),name:'',place:'',date:'',notify:'',status:'Watch',fee:null,paid:0,priority:false,elig:rules[0],premiere:'',url:'',notes:''}}
+function sample(){
+ let f={...film('The Last Ferry'),sample:true,budget:550,runtime:'18',notes:'Fictional short drama. English captions ready. No public screenings yet.'};
+ f.entries=[
+ ['Harborlight Short Film Festival','Halifax, Canada',3,35,'Target',1,1,'Regional premiere',0],
+ ['Mesa Independent Cinema','Tucson, USA',8,28,'Watch',0,0,'Check online screenings',0],
+ ['Crescent City Film Week','Bristol, UK',13,45,'Target',1,1,'No restriction',0],
+ ['Northfield International','Dublin, Ireland',24,42,'Hold',0,2,'Runtime limit 15 min',0],
+ ['Marigold Shorts','Port of Spain, Trinidad',32,0,'Target',1,1,'No restriction',0],
+ ['Silver Canal Cinema','Utrecht, Netherlands',49,23,'Watch',0,0,'Check national premiere',0],
+ ['Daybreak Film Weekend','Wellington, NZ',-12,30,'Submitted',1,1,'No restriction',30],
+ ['Willow Bend Film Society','Detroit, USA',-25,45,'Accepted',0,1,'No restriction',35],
+ ['Sundial Shorts','Melbourne, Australia',-44,27,'Rejected',0,1,'No restriction',27],
+ ['Cobalt Screen Festival','Seoul, South Korea',-15,50,'Waitlisted',0,1,'No restriction',50]
+ ].map(([name,place,d,fee,status,priority,el,premiere,paid])=>({...entry(),name,place,date:day(d),fee,status,priority:!!priority,elig:rules[el],premiere,paid,notify:['Submitted','Waitlisted'].includes(status)?day(45+d):''}));return f}
+let state,storageOK=true,view='list',month=day().slice(0,7),timer,blocked=false;
+try{let s=localStorage.getItem(key);if(s){let x=JSON.parse(s);if(!Array.isArray(x.films)||!x.films.length)throw Error();state=x}}catch{blocked=true}
+if(!state){let f=sample();state={films:[f],active:f.id}}
+const current=()=>state.films.find(f=>f.id===state.active)||state.films[0],find=i=>current().entries.find(e=>e.id===i);
+function toast(s){beep(prefs.sound);$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function save(){try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(state));storageOK=true}catch{storageOK=false}
+ $('#warning').innerHTML=storageOK?'':'<p class="notice">Browser storage unavailable. Export each film before leaving this page.</p>';$('#saved').textContent=storageOK?'Saved in this browser only · Export a backup to keep your work.':'Temporary session · Export to keep your changes.'}
+const money=n=>n==null?'TBD':n.toLocaleString('en-US',{style:'currency',currency:current().currency,minimumFractionDigits:0,maximumFractionDigits:2}),pending=e=>['Watch','Target','Hold'].includes(e.status),filed=e=>stages.indexOf(e.status)>=4,selected=e=>['Accepted','Screened','Award'].includes(e.status),needs=e=>e.elig!=='Eligible' || (pending(e)&&(!e.date || delta(e.date)<0 || e.fee==null)),tone=s=>['Accepted','Screened','Award'].includes(s)?'green':['Submitted','Waitlisted'].includes(s)?'blue':['Target'].includes(s)?'hot':'mute';
+const modes=['Running total','Starting budget'],modeOf=f=>f.mode||modes[Number(f.budget>0)];
+function render(){
+ let f=current(),capped=modeOf(f)===modes[1],a=f.entries,spent=sum(a,e=>e.paid),soon=a.filter(e=>pending(e)&&e.date&&delta(e.date)>=0&&delta(e.date)<=14).length,total=a.filter(filed).length,wins=a.filter(selected).length,remaining=Math.round((f.budget-spent)*100)/100;
+ $('#hero').innerHTML='<div><div class="row">'+(f.sample?'<span class="tag">Sample film</span><span class="small">Fictional festivals and dates</span>':'<span class="eyebrow">Festival campaign</span>')+'</div><h1>'+esc(f.title)+'</h1><p>'+esc(f.format)+(f.runtime?' · '+esc(f.runtime)+' min':'')+' · '+esc(f.currency)+' · '+a.length+(a.length===1?' festival':' festivals')+'</p></div><div class="row"><select aria-label="Switch film" id="choose">'+state.films.map(x=>'<option value="'+esc(x.id)+'" '+(f.id===x.id?'selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select><button data-act="film">Edit film</button></div>';
+ const metric=(l,n,msg,c='')=>'<div class="metric"><label>'+l+'</label><strong class="'+c+'">'+n+'</strong><small>'+msg+'</small></div>';
+ $('#stats').innerHTML=metric('Due in 14 days',soon,a.filter(e=>pending(e)&&e.date&&delta(e.date)<0).length+' past deadline','hot')+metric('Submitted',total,'Pending · '+a.filter(e=>['Submitted','Waitlisted'].includes(e.status)).length,'blue')+metric('Selected',wins,'Awards earned · '+a.filter(e=>e.status==='Award').length,'green')+'<div class="metric budget"><label>'+modeOf(f)+'</label><strong>'+money(spent)+' spent</strong>'+(capped?'<div class="meter"><div style="width:'+Math.min(100,f.budget?spent/f.budget*100:spent?100:0)+'%;background:'+(remaining<0?'var(--hot)':'var(--lime)')+'"></div></div><small>'+money(Math.abs(remaining))+(remaining<0?' over budget':' left')+' · '+money(f.budget)+' initial</small>':'<small>All payments · no limit</small>')+'</div>';
+ results()
+}
+function shown(){
+ let q=$('#search').value.trim().toLowerCase(),sort=$('#sort').value,status=$('#filter').value;
+ const due=e=>(pending(e)?'0':'1')+(e.date||'9999-12-31');
+ return current().entries.filter(e=>(view!=='picks'||e.priority)&&(!$('#flags').checked||needs(e))&&(!status||e.status===status)&&[e.name,e.place,e.premiere,e.notes].join(' ').toLowerCase().includes(q)).sort((a,b)=> (sort==='cost'?(a.fee??Infinity)-(b.fee??Infinity):sort==='name'?a.name.localeCompare(b.name):sort==='rank'?Number(b.priority)-Number(a.priority):0)||due(a).localeCompare(due(b))||a.name.localeCompare(b.name))
+}
+function eta(e){if(!e.date||!pending(e))return '';let n=delta(e.date);return '<small class="'+(n<=14?'hot':'')+'">'+(n<0?'Past deadline':n===0?'Due today':n===1?'Tomorrow':n+' days left')+'</small>'}
+function line(e){let n=esc(e.name),key=esc(e.id);return '<tr><td><button class="star '+(e.priority?'green':'mute')+'" data-star="'+key+'" aria-label="Priority for '+n+'" aria-pressed="'+e.priority+'">'+(e.priority?'★':'☆')+'</button></td><td><button class="name" data-edit="'+key+'">'+n+'</button><small>'+esc(e.place)+'</small></td><td class="cell">'+fmt(e.date)+eta(e)+(filed(e)&&e.notify?'<small>Decision '+fmt(e.notify)+'</small>':'')+'</td><td class="cell">'+(e.fee===0?'Free':money(e.fee))+'<small>Paid '+money(e.paid)+'</small></td><td><span class="'+(e.elig==='Conflict'?'hot':e.elig==='Eligible'?'green':'mute')+'">'+esc(e.elig)+'</span><small>'+esc(e.premiere)+'</small></td><td><select class="pill '+tone(e.status)+'" aria-label="Status for '+n+'" data-status="'+key+'">'+opt(stages,e.status)+'</select></td><td><button class="ghost" data-edit="'+key+'" aria-label="Edit '+n+'">Edit</button></td></tr>'}
+function results(){
+ let page=view==='page';
+ $('#sheet').hidden=!page;document.body.classList.toggle('printsheet',page);for(let k of ['#filters','#content','#addrow'])$(k).hidden=page;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ if(page){filmPage();return}
+ let a=shown(),empty=!current().entries.length;
+ $('#count').textContent=a.length+' of '+current().entries.length+(current().entries.length===1?' festival':' festivals');
+ $('#content').innerHTML=!a.length?'<div class="empty box"><h2>'+(empty?'Start your festival list':view==='picks'?'No matching priority picks':'No matching festivals')+'</h2><p>'+(empty?'Add a festival with its deadline, fee and submission requirements.':view==='picks'?'Use a star in Festivals to save a priority pick.':'Check the search and filters.')+'</p><button data-act="'+(empty?'add':'reset')+'">'+(empty?'Add festival':'Show all festivals')+'</button></div>':view==='calendar'?calendar(a):view==='board'?board(a):'<div class="box"><table><thead><tr><th style="width:5%" aria-label="Priority"></th><th style="width:28%">Festival</th><th style="width:17%">Deadline</th><th style="width:11%">Fee</th><th style="width:18%">Eligibility</th><th style="width:15%">Status</th><th style="width:6%"></th></tr></thead><tbody>'+a.map(line).join('')+'</tbody></table></div>'
+}
+function board(a){return '<div class="lanes">'+[['Planning',['Watch','Target','Hold']],['In review',['Submitted','Waitlisted']],['Selected',['Accepted','Screened','Award']],['Closed',['Rejected','Skip']]].map(([title,values])=>{let items=a.filter(e=>values.includes(e.status));return '<section class="lane box"><h3>'+title+' · '+items.length+'</h3>'+items.map(e=>'<button class="pcard" data-edit="'+esc(e.id)+'">'+esc(e.name)+'<small class="'+tone(e.status)+'">'+esc(e.status)+' · '+(filed(e)?money(e.paid)+' paid':fmt(e.date))+'</small>'+eta(e)+'</button>').join('')+'</section>'}).join('')+'</div>'}
+function calendar(a){
+ let start=new Date(month+'-01T12:00:00'),end=new Date(start.getFullYear(),start.getMonth()+1,0).getDate(),cells='',list='';
+ for(let i=0;i<start.getDay();i++)cells+='<div></div>';
+ for(let i=1;i<=end;i++){let d=month+'-'+pad(i),ev='';
+ for(const e of a){for(let k of ['date','notify'])if(e[k]===d)ev+='<button class="event '+(k==='notify'?'blue':'green')+'" data-edit="'+esc(e.id)+'">'+(k==='notify'?'Decision':'Deadline')+' · '+esc(e.name)+'</button>'}
+ cells+='<div class="'+(d===day()?'today':'')+'">'+i+ev+'</div>';if(ev)list+='<h3>'+fmt(d)+'</h3>'+ev}
+ return '<div class="row month spread"><h2>'+start.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</h2><div class="row"><button data-month="-1">Previous</button><button data-month="0">Today</button><button data-month="1">Next</button></div></div><div class="cal">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(s=>'<div class="weekday small">'+s+'</div>').join('')+cells+'</div><div class="mobile">'+list+'</div>'+(list?'':'<div class="empty">No deadlines or decisions this month.</div>')+'<p>Dates shown as entered. Check each festival’s local time. Entries without dates appear in Festivals.</p>'
+}
+const field=(key,title,v='',type='text',extra='')=>'<label>'+title+'<input name="'+key+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>',sel=(k,l,values,v)=>'<label>'+l+'<select name="'+k+'">'+opt(values,v)+'</select></label>',notes=(l,v)=>'<label class="span">'+l+'<textarea name="notes" rows="3" maxlength="5000">'+esc(v)+'</textarea></label>';
+function show(title,body,button,submit,remove){
+ modal.innerHTML='<form><div class="row spread"><h2 id="title">'+title+'</h2><button type="button" class="ghost" data-act="close" aria-label="Close">✕</button></div>'+body+'<div class="err" role="alert"></div>'+(button?'<div class="row">'+(remove?'<button type="button" id="remove" class="danger">Delete</button>':'')+'<button type="button" class="ghost push" data-act="close">Cancel</button><button type="submit" class="primary">'+button+'</button></div>':'')+'</form>';
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+ $('dialog form').onsubmit=ev=>{ev.preventDefault();if(!submit)return;try{submit(Object.fromEntries(new FormData(ev.currentTarget)));modal.close();save();render()}catch(e){$('.err').textContent=e.message;$('.err').scrollIntoView({block:'nearest'})}};
+ if(remove)$('#remove').onclick=remove;
+}
+function clearFilters(){$('#filter').value='';$('#search').value='';$('#flags').checked=false;$('#sort').value='due';view='list';month=day().slice(0,7)}
+function validName(s){s=s.trim();if(!s)throw Error('Please enter a name.');return s}
+function url(s){if(!s)return '';let u;try{u=new URL(s)}catch{}if(!u||!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error('Enter a public http or https link.');return u.href}
+function del(label,fn){show('Delete this '+label+'?','<p>This removes it from this browser. Export a backup first if you might need it again.</p>','Confirm deletion',fn)}
+const formats=['Short','Feature','Documentary','Animation','Experimental','Series','Music video','Screenplay','Other'];
+function editFilm(isNew){
+ let f=isNew?film():current(),retained=f.budget;
+ show(isNew?'New film':'Edit film','<div class="grid"><div class="span">'+field('title','Film title',f.title,'text','required maxlength="110"')+'</div>'+sel('format','Format',formats,f.format)+field('runtime','Runtime in minutes',f.runtime,'number','min="0" max="9999" step=".1"')+sel('currency','Currency for all fees',currencies,f.currency)+sel('mode','Fee tracking',modes,modeOf(f))+field('budget','Starting budget',f.budget,'number','min="0" required max="999999999" step=".01"')+notes('Premiere history, production stage and subtitle readiness',f.notes)+'</div><p>Keep all amounts in the same currency. Changing currency does not convert amounts. '+(f.sample?'Use New film to start without the examples.':'')+'</p>',isNew?'Create film':'Save film',v=>{
+ Object.assign(f,v,{title:validName(v.title),budget:Number(v.budget)});if(v.mode===modes[0])f.budget=retained;if(isNew){state.films.push(f);state.active=f.id;clearFilters()}toast('Film saved')
+ },isNew?null:()=>del('film and its festival records',()=>{state.films=state.films.filter(x=>x!==f);if(!state.films.length)state.films.push(sample());state.active=state.films[0].id;clearFilters()}))
+ let picker=$('[name=mode]'),cap=$('[name=budget]');picker.onchange=()=>{cap.disabled=cap.parentElement.hidden=picker.value===modes[0]};picker.onchange()
+}
+function edit(i){
+ const f=current(),e=i?find(i):entry(),num='step=".01" min="0" max="999999999"';
+ show(i?'Edit festival':'Add festival','<div class="grid">'+field('name','Festival name',e.name,'text','required maxlength="160"')+field('place','Location',e.place,'text','maxlength="140"')+field('date','Submission deadline',e.date,'date','min="1900-01-01" max="2199-12-31"')+field('notify','Decision expected',e.notify,'date','min="1900-01-01" max="2199-12-31"')+field('fee','Listed fee ('+f.currency+')',e.fee,'number',num+' placeholder="Unknown"')+field('paid','Actually paid ('+f.currency+')',e.paid,'number',num+' required')+sel('status','Submission status',stages,e.status)+sel('elig','Eligibility assessment',rules,e.elig)+'<div class="span">'+field('premiere','Premiere rules and other restrictions',e.premiere,'text','maxlength="300"')+'</div><div class="span">'+field('url','Official festival or submission URL',e.url,'url','maxlength="1500" placeholder="https://"')+(e.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url(e.url))+'">Open saved link</a>':'')+'</div>'+notes('Fit, deadline time zone, category and next steps',e.notes)+'<label class="row span"><input name="priority" type="checkbox" '+(e.priority?'checked':'')+'>Priority pick</label></div><p>Check eligibility with the festival. Changing status does not record a payment or submit your film.</p>',i?'Save changes':'Add festival',v=>{
+ Object.assign(e,v,{name:validName(v.name),url:url(v.url.trim()),priority:!!v.priority,fee:v.fee===''?null:+v.fee,paid:+v.paid});if(!i){f.entries.push(e);clearFilters()}toast('Festival saved')
+ },i?()=>del('festival',()=>{f.entries=f.entries.filter(x=>x!==e)}):null)
+}
+function download(kind){
+ let f=current(),json=kind==='json',keys=['name','place','date','notify','status','fee','paid','priority','elig','premiere','url','notes'];
+ let csv=v=>{let s=String(v??'');if(/^[\s]*[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ let body=json?JSON.stringify({version:2,film:f},null,2):[['film','currency',...keys],...f.entries.map(e=>[f.title,f.currency,...keys.map(k=>e[k])])].map(row=>row.map(csv).join(',')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download=(f.title.replace(/[^a-zA-Z0-9_-]/g,'_')||'film')+'-festivals.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function validate(raw){
+ const fail=()=>{throw Error('Choose a valid Film Festival Tracker JSON backup.')};
+ function str(s,max=5000){if(typeof s!=='string'||s.length>max)fail();return s}
+ function num(n){if(typeof n!=='number'||!Number.isFinite(n)||n<0||n>999999999)fail();return n}
+ function date(s){if(s==='')return s;if(!/^\d{4}-\d\d-\d\d$/.test(str(s,10))||s<'1900-01-01'||s>'2199-12-31'||iso(new Date(s+'T12:00:00'))!==s)fail();return s}
+ let x=raw.film;if(![1,2].includes(raw.version)||!x||!formats.includes(x.format)||!currencies.includes(x.currency)||!Array.isArray(x.entries)||x.entries.length>5000)fail();
+ let f=film(validName(str(x.title,110)));f.format=x.format;f.currency=x.currency;f.budget=num(x.budget);if(modes.includes(x.mode))f.mode=x.mode;if(x.kit)f.kit=normalKit(x.kit);f.notes=str(x.notes);f.sample=x.sample===true;f.runtime=str(x.runtime,12);if(f.runtime!==''&&(!Number.isFinite(+f.runtime)||+f.runtime<0||+f.runtime>9999))fail();
+ f.entries=x.entries.map(e=>{if(!stages.includes(e.status)||!rules.includes(e.elig))fail();return {id:id(),name:validName(str(e.name,160)),place:str(e.place,140),date:date(e.date),notify:date(e.notify),status:e.status,fee:e.fee===null?null:num(e.fee),paid:num(e.paid),priority:e.priority===true,elig:e.elig,premiere:str(e.premiere,300),url:url(str(e.url,1500)),notes:str(e.notes)}});return f
+}
+function files(){
+ show('Import / export','<p>Export all entries for <b>'+esc(current().title)+'</b>, including notes and saved links. JSON includes film materials and the poster preview. CSV covers festival records only. A JSON backup can be restored on another device. Use CSV for a spreadsheet.</p><div class="row"><button type="button" data-download="json">Export JSON</button><button type="button" data-download="csv">Export CSV</button></div><label>Restore a JSON backup as a separate film<input id="backup" type="file" accept="application/json,.json"></label><p>Only import a file you trust. The file is read on this device. Existing films are preserved.</p>')
+ $('#backup').onchange=async ev=>{let file=ev.target.files[0];if(!file)return;try{if(file.size>50000000)throw Error('Backup exceeds 50 MB.');let f=validate(JSON.parse(await file.text()));if(!modal.open||!$('#backup'))return;show('Import film?','<p>'+esc(f.title)+' · '+f.entries.length+(f.entries.length===1?' festival':' festivals')+'. This will create a new copy.</p>','Import',()=>{if(state.films.some(x=>x.title===f.title))f.title=f.title.slice(0,98)+' (imported)';state.films.push(f);state.active=f.id;clearFilters();toast('Backup restored')})}catch(e){if($('.err'))$('.err').textContent='Could not import. Choose a valid JSON backup up to 50 MB.'}}
+}
+const prefKey='film-festivals.display',faces={'System':'system-ui,sans-serif','Arial':'Arial, sans-serif','Georgia':'Georgia, serif','Monospace':'ui-monospace, monospace'},themes=['Midnight','Paper','High contrast'],sizes=['100%','112%','125%','150%','175%','200%'],cues=['Off','Soft','Clear'];
+let prefs={face:'System',size:'100%',theme:'Midnight',sound:'Off'},audioCtx;
+try{let p=JSON.parse(localStorage.getItem(prefKey));if(p&&Object.keys(faces).includes(p.face)&&sizes.includes(p.size)&&themes.includes(p.theme)&&cues.includes(p.sound))prefs=p}catch{}
+function applyPrefs(){
+ let r=document.documentElement;r.dataset.theme=prefs.theme;r.style.fontSize=prefs.size;r.style.setProperty('--font',faces[prefs.face]);r.classList.toggle('large',parseInt(prefs.size)>112)
+}
+function beep(which){
+ if(!which||which==='Off')return;
+ try{audioCtx??=new AudioContext();audioCtx.resume().catch(()=>{});let a=audioCtx,t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+ o.type='sine';o.frequency.value=which==='Soft'?470:720;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(which==='Soft'?.032:.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.19)}catch{}
+}
+function access(){
+ show('Accessibility','<div class="grid">'+sel('face','Font',Object.keys(faces),prefs.face)+sel('size','Text size',sizes,prefs.size)+sel('theme','Color scheme',themes,prefs.theme)+sel('sound','Confirmation sound',cues,prefs.sound)+'</div><p>Optional tones accompany on-screen confirmations. Larger sizes switch to a stacked layout. Your preferences apply to this browser.</p><div class="row"><button type="button" id="listen">Test sound</button><button type="button" id="defaults">Restore defaults</button></div><p role="status" id="listenmsg"></p>','Apply settings',v=>{prefs=v;applyPrefs();let ok=true;try{localStorage.setItem(prefKey,JSON.stringify(v))}catch{ok=false}toast(ok?'Settings saved':'Settings applied for this session')})
+ $('#listen').onclick=()=>{let s=$('[name=sound]').value;beep(s);$('#listenmsg').textContent=s==='Off'?'Select Soft or Clear to preview a tone.':s+' tone selected.'}
+ $('#defaults').onclick=()=>{for(let el of modal.querySelectorAll('select'))el.selectedIndex=0;$('#listenmsg').textContent='Choose Apply settings to save the defaults.'}
+}
+const textBox=(n,t,v,len=5000,rows=3)=>'<label class="span">'+t+'<textarea name="'+n+'" rows="'+rows+'" maxlength="'+len+'">'+esc(v)+'</textarea></label>';
+function imdbLink(v,kind){
+ if(!v)return '';let prefix=kind==='name'?'nm':'tt',m=v.trim().match(/^(?:https?:\/\/(?:www\.|m\.)?imdb\.com\/(?:title|name)\/)?((?:nm|tt)\d{5,12})(?:[/?#].*)?$/i)
+ if(!m||!m[1].toLowerCase().startsWith(prefix))throw Error('Use an IMDb '+kind+' URL or an ID beginning with '+prefix+'.')
+ return 'https://www.imdb.com/'+kind+'/'+m[1].toLowerCase()+'/'
+}
+function out(h,t){return '<a href="'+esc(url(h))+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'<span class="small" aria-hidden="true"> ↗</span><span class="sr"> (new tab)</span></a>'}
+function sampleKit(){return {genre:'Drama',logline:'A projectionist has one crossing left to return a reel of film to the island where it was shot.',synopsis:'When a ferry route closes, Mara finds an unmarked reel in the projection booth. On the last boat home, a retired operator recognizes the shoreline. Together they arrange one final screening.',credits:[{group:'Cast',who:'Mina Reed',role:'Mara',imdb:''},{group:'Crew',who:'Lou Vale',role:'Director',imdb:''}],social:[]}}
+function kitOf(f){return f.kit||(f.sample?sampleKit():{credits:[],social:[]})}
+function filmPage(){
+ let f=current(),p=kitOf(f),group=g=>{let a=p.credits.filter(x=>x.group===g);return a.length?'<h3>'+g+'</h3><ul>'+a.map(c=>'<li>'+(c.imdb?out(c.imdb,c.who):esc(c.who))+' · '+esc(c.role)+'</li>').join('')+'</ul>':''};
+ let links=[p.imdb&&out(p.imdb,'IMDb title'),p.campaign&&out(p.campaign,'Crowdfunding campaign'),...p.social.map(s=>out(s,s))].filter(Boolean)
+ $('#sheet').innerHTML='<div class="row spread"><h2>Film page</h2><div class="row"><button class="primary" data-act="materials">Edit materials</button><button data-act="print">Print / save PDF</button></div></div><article class="filmgrid box"><div>'+(p.poster?'<img alt="'+esc(p.alt)+'" src="'+esc(p.poster)+'">':'<div class="poster">Add a poster in Edit materials</div>')+'</div><div><h2>'+esc(f.title)+'</h2><p>'+esc([f.format,p.genre,f.runtime&&f.runtime+' min'].filter(Boolean).join(' · '))+'</p>'+(p.logline?'<p class="lede">'+esc(p.logline)+'</p>':'')+(p.synopsis?'<h3>Synopsis</h3><p>'+esc(p.synopsis)+'</p>':'')+group('Cast')+group('Crew')+(links.length?'<h3>Links</h3><ul>'+links.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+(!p.logline&&!p.synopsis&&!p.credits.length?'<p class="empty">Add a logline, synopsis, cast, crew and links using Edit materials.</p>':'')+'</div></article>'
+}
+function addCredit(c={},focus=true){
+ let row=document.createElement('div');row.className='credit';
+ row.innerHTML='<div class="grid">'+sel('group','Credit type',['Cast','Crew'],c.group)+field('who','Credited name',c.who,'text','maxlength="140" required')+field('role','Character or job',c.role,'text','maxlength="140" required')+field('person','IMDb profile URL or nm ID',c.imdb,'text','maxlength="600"')+'</div><button class="ghost" type="button">Remove credit</button>';
+ $('#credits').append(row);row.querySelector('button').onclick=()=>{row.remove();$('#addcredit').focus()};if(focus)row.querySelector('input').focus()
+}
+const posterOk=s=>typeof s==='string'&&s.length<=480000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+={0,2}$/.test(s);
+function normalKit(v){
+ let txt=(s,n)=>{if(typeof s!=='string'||s.length>n)throw Error('Check the length of your film materials.');return s.trim()};
+ if(!Array.isArray(v.credits)||v.credits.length>500||!Array.isArray(v.social)||v.social.length>30)throw Error('Use up to 500 credits and 30 social links.');
+ let p={genre:txt(v.genre||'',160),logline:txt(v.logline||'',850),synopsis:txt(v.synopsis||'',12000),campaign:url(txt(v.campaign||'',1500)),imdb:imdbLink(txt(v.imdb||'',600),'title'),social:v.social.map(s=>url(txt(s,1500))).filter(Boolean),credits:v.credits.map(c=>({group:c.group==='Crew'?'Crew':'Cast',who:validName(txt(c.who,140)),role:validName(txt(c.role,140)),imdb:imdbLink(txt(c.imdb||'',600),'name')})),poster:v.poster||'',alt:txt(v.alt||'',450)};
+ if(p.poster&&(!posterOk(p.poster)||!p.alt))throw Error('Please include a short description of the poster.');return p
+}
+function materials(){
+ let f=current(),p=kitOf(f),poster=p.poster||'',busy=false;
+ show('Edit materials','<div class="grid">'+field('genre','Genre',p.genre,'text','maxlength="160"')+field('imdb','IMDb title URL or tt ID',p.imdb,'text','maxlength="600"')+textBox('logline','Logline',p.logline,850,2)+textBox('synopsis','Summary or synopsis',p.synopsis,12000,5)+'</div><fieldset><legend>Poster</legend><label>Choose JPEG, PNG or WebP up to 10 MB<input type="file" id="image" accept="image/jpeg,image/png,image/webp"></label><p>Only a compressed copy is stored. Keep the original for festival delivery.</p><img class="thumb" alt="Selected poster preview" hidden><button id="clearPoster" type="button">Remove poster</button>'+textBox('alt','Poster description for screen readers',p.alt,450,2)+'<p role="status" id="picmsg"></p></fieldset><fieldset><legend>Cast and crew</legend><div id="credits"></div><button id="addcredit" type="button">+ Add credit</button></fieldset>'+field('campaign','Crowdfunding campaign URL',p.campaign,'url','maxlength="1500"')+textBox('social','Social links, one complete URL per line',p.social.join('\n'),45000)+'<p>Use public links and materials you have permission to share. The film page stays in this browser unless you export or print it.</p>','Save materials',v=>{
+ if(busy)throw Error('Please wait for the poster preview.');
+ let credits=Array.from(modal.querySelectorAll('.credit'),row=>{let val=n=>row.querySelector('[name='+n+']').value;return {group:val('group'),who:val('who'),role:val('role'),imdb:val('person')}})
+ f.kit=normalKit({...v,credits,social:v.social.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),poster});toast('Materials updated')
+ })
+ p.credits.forEach(c=>addCredit(c,false));$('#addcredit').onclick=()=>addCredit()
+ let image=$('#image'),msg=$('#picmsg'),preview=$('.thumb'),clear=$('#clearPoster'),alt=$('[name=alt]');
+ function refresh(){clear.hidden=preview.hidden=!poster;alt.required=!!poster;if(poster)preview.src=poster;else preview.removeAttribute('src')}
+ refresh();clear.onclick=()=>{poster='';image.value='';alt.value='';msg.textContent='Poster removed. Choose Save materials to keep this change.';refresh();image.focus()}
+ image.onchange=async()=>{let file=image.files[0];if(!file)return;busy=true;image.disabled=clear.disabled=true;msg.textContent='Preparing poster…'
+ try{
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10000000)throw Error();
+ let img=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,1000/Math.max(img.width,img.height));
+ c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
+ let data=c.toDataURL('image/jpeg',.82);if(!posterOk(data))data=c.toDataURL('image/jpeg',.55);if(!posterOk(data))throw Error();
+ poster=data;alt.value='';refresh();msg.textContent='Preview ready. Add a poster description below.'
+ }catch{msg.textContent='Could not make a preview. Try a smaller JPEG or PNG. The previous poster was kept.';image.value=''}finally{busy=false;image.disabled=clear.disabled=false}}
+}
+
+function guide(){show('Guide and license',"<div id=\"guide\"><h3>Getting started</h3>\n<p>Explore the fictional sample or choose + New film. Enter a title and format. Record running time, premiere history and subtitle readiness in Edit film. Select one currency per film. Changing currency relabels amounts without converting them.</p>\n<h3>Two ways to track fees</h3>\n<p>Choose Starting budget to see a balance, or Running total to track spending without a limit. Edit film lets you switch at any time. Switching keeps the original budget and all payments.</p>\n<p>Listed fee is the advertised price. Enter the net amount actually paid after waivers or discounts. A $40 listing with a $15 discount costs $25. On a $100 budget, that leaves $75. The running total shows $25. A full waiver costs zero. For a refund, reduce the recorded payment. Deleting a festival removes its payment. The totals cover all entries, even when filtered.</p>\n<h3>Find and track festivals</h3>\n<p>Search FilmFreeway opens the external directory in a new tab. Sign in there if needed. Return here, choose + Add festival and paste the festival URL. Check the deadline, time zone, fee, category and premiere rules with the organizer. Use a separate record for each entry or edition. Dates are calendar dates on this device. Set your own reminders.</p>\n<p>Star a festival to put it in Priority picks. Needs review flags uncertain eligibility, conflicts and incomplete or expired plans. Calendar displays deadlines and decisions. Pipeline groups submissions by stage. Watch, Target and Hold are plans. Skip closes a lead. Submitted and Waitlisted await decisions. Accepted, Screened and Award count as selections. Rejected closes a submitted entry. Changing status never charges a fee or submits your film.</p>\n<h3>Prepare a film page</h3>\n<p>Use Film page \u2192 Edit materials. Enter your own credits and add a public IMDb title or person link, or its tt or nm identifier. Add public fundraising and social URLs. Choose an image and describe the poster in words. The tracker saves a reduced JPEG preview up to 1,000 pixels on the longest side. Keep your original image separately.</p>\n<p>Print / save PDF includes the film page only. Review the print preview before sharing. For an accessible copy, verify reading order, links and image descriptions in the exported document. PDF tagging depends on the browser.</p>\n<h3>Accessibility and controls</h3>\n<p>Use Accessibility for fonts, sizes up to 200%, Paper, Midnight or High contrast, and optional confirmation sounds. Sound starts off. Every tone accompanies text. Use Tab and Shift+Tab to move, Enter or Space to activate buttons, arrow keys in lists and Escape to close a dialog without saving. A skip link appears on first Tab. At larger sizes the calendar becomes a dated list. Browser zoom also works.</p>\n<h3>Storage and portability</h3>\n<p>Runs in a recent browser with JavaScript, local storage and native dialogs. Image previews use Canvas and createImageBitmap. Sounds use Web Audio. The app has no account, server database, analytics or automatic sync. Standard hosting requests still reach the web host. External links open third-party sites. Do not store passwords or private screener links.</p>\n<p>Use Import / export to back up each film as JSON, including the poster, credits and notes. Restore creates a separate copy. Earlier version 1 backups work. CSV exports only the festival table for spreadsheets. There is no CSV import. Keep backups private. Device, browser, web address and local HTML copies each have separate storage. Other people using your browser profile can see these records. Clearing site data can erase them. Export before moving devices or closing a private window.</p>\n<p>If a storage warning appears, export each film immediately. Browser space is limited and poster previews count toward it. A backup is a plain JSON object with a version number and one film containing its festival entries and optional materials. The importer accepts up to 5,000 entries and 50 MB per file. Available storage can be much smaller. The standalone HTML works offline except for external links. Local file storage varies across browsers.</p>\n<h3>Limits</h3>\n<p>This is a planning prototype. It has no live FilmFreeway or IMDb database connection, credit verification, automatic eligibility check, online collaboration, notifications, payments or festival submission service. Confirm all listings yourself. The sample data is fictional.</p>\n<h3>Copyright and permission</h3>\n<p>Film Festival Tracker \u2022 Prototype 1.1 \u2022 \u00a9 2026 Krystian K. Ramlogan.</p>\n<p>Anyone may use the Film Festival Tracker free of charge, including for commercial films, teaching and paid production work. You may keep an offline copy for your own use and share the public link.</p><p>You may not sell the tracker or its guide, charge for access to either, or bundle either into a paid product or service. This restriction also covers modified copies. You may charge for your own work and sell or distribute your films. You retain your rights in the records and materials you provide.</p><p>All other rights in the software and guide are reserved. No rights in third-party materials are granted. The tracker is provided as is, without warranty.</p>\n<button type=\"button\" data-act=\"sample\">Open fresh sample film</button></div>")}
+applyPrefs();
+$('#filter').innerHTML='<option value="">All statuses</option>'+opt(stages);
+for(let k of ['#search','#sort','#flags','#filter'])$(k).oninput=results;
+document.onchange=ev=>{let el=ev.target;if(el.id==='choose'){state.active=el.value;clearFilters();save();render()}else if(el.dataset.status){let e=find(el.dataset.status);e.status=el.value;save();render();toast('Status updated · Edit to record fees paid');document.querySelector('[data-status="'+e.id+'"]')?.focus()}};
+document.onclick=ev=>{let el=ev.target.closest('button');if(!el)return;let d=el.dataset;
+ if(d.view){view=d.view;results()}
+ if(d.star){let e=find(d.star);e.priority=!e.priority;save();results();document.querySelector('[data-star="'+e.id+'"]')?.focus()}
+ if(d.edit)edit(d.edit);
+ if(d.download)download(d.download);
+ if(d.month){let m=new Date(month+'-01T12:00:00');m.setMonth(m.getMonth()+Number(d.month));month=d.month==='0'?day().slice(0,7):iso(m).slice(0,7);results();document.querySelector('[data-month="'+d.month+'"]')?.focus()}
+ switch(d.act){case 'access':access();break;case 'materials':materials();break;case 'print':window.print();break;case 'newfilm':editFilm(true);break;case 'film':editFilm(false);break;case 'add':edit();break;case 'close':modal.close();break;case 'guide':guide();break;case 'files':files();break;case 'reset':clearFilters();render();break;case 'sample':let f=sample();state.films.push(f);state.active=f.id;modal.close();clearFilters();save();render();break}
+};
+save();render()
+</script>
+</body></html>
